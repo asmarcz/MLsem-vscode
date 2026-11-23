@@ -52,10 +52,10 @@ services:
       SESSION_CONTAINER_PREFIX: "vscode-demo-session"
       CODE_SERVER_PORT: "8080"
     volumes:
-      # Host socket path is configurable so this works on both Docker
-      # (/var/run/docker.sock) and rootless Podman
-      # (/run/user/<uid>/podman/podman.sock). Inside the container the app
-      # always talks to /var/run/docker.sock.
+      # Host socket path is configurable so this works on Docker
+      # (/var/run/docker.sock) and Podman (/run/podman/podman.sock, see
+      # .env.example). Inside the container the app always talks to
+      # /var/run/docker.sock.
       - "${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock"
     networks:
       - demo
