@@ -47,10 +47,10 @@ RUN bun run package && mv mlsem-vscode-*.vsix /mlsem-vscode.vsix
 
 # ---------------------------------------------------------------------------
 # Stage 1: build the MLsem LSP server from source.
-# The MLsem type-checker/LSP is built with OCaml 5.6 + dune. `make lsp-build`
+# The MLsem type-checker/LSP is built with OCaml 5.5 + dune. `make lsp-build`
 # produces _build/default/src/bin/lsp.exe.
 # ---------------------------------------------------------------------------
-FROM docker.io/ocaml/opam:debian-13-ocaml-5.6 AS lsp-build
+FROM docker.io/ocaml/opam:debian-13-ocaml-5.5 AS lsp-build
 
 # Assume "yes" for opam prompts (incl. depext apt installs) so the build is
 # fully non-interactive.
